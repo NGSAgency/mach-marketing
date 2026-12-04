@@ -1,8 +1,14 @@
+import { cookies } from 'next/headers'
+
 export const dynamic = 'force-dynamic'
 
+// A MACH staff browser (mach_staff cookie, set from Command Center links)
+// passes its key on, so our own views aren't counted as the client's.
 async function fetchReport(token) {
+  let staff = ''
+  try { staff = (await cookies()).get('mach_staff')?.value || '' } catch {}
   try {
-    const url = `https://app.machdigitalsolutions.com/api/reports/get?token=${token}`
+    const url = `https://app.machdigitalsolutions.com/api/reports/get?token=${encodeURIComponent(token)}${staff ? `&staff=${encodeURIComponent(staff)}` : ''}`
     const res = await fetch(url, { cache: 'no-store' })
     if (!res.ok) return null
     return await res.json()
