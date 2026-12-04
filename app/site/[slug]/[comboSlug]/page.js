@@ -1,6 +1,6 @@
 import { fetchSiteConfig } from '../../../../lib/site/fetch.js'
-import { notFound } from 'next/navigation'
-import { slugify, comboAllowed } from '../../../../lib/templates/shared/seo/urls.js'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { slugify, comboAllowed, urlCombo } from '../../../../lib/templates/shared/seo/urls.js'
 import { buildComboMetadata, buildStaticMetadata } from '../../../../lib/templates/shared/seo/index.js'
 import { rendererFor, previewFamily } from '../renderers/registry.js'
 
@@ -10,8 +10,9 @@ function parseComboSlug(comboSlug, config) {
     if (comboSlug.startsWith(prefix)) {
       const areaSlug = comboSlug.substring(prefix.length)
       const area = config.service_areas.find(a => slugify(a) === areaSlug)
-      // Only pairs that have a page: town pages can be switched off per service
-      if (area && comboAllowed(config, svc, area)) return { service: svc, area }
+      // Only pairs that have a page: town pages can be switched off per
+      // service. One that was switched off goes to the service page.
+      if (area) return comboAllowed(config, svc, area) ? { service: svc, area } : { off: urlCombo(svc, area, config) }
     }
   }
   return null
@@ -25,6 +26,7 @@ async function loadCombo(slug, comboSlug) {
   if (!base) return null
   const parsed = parseComboSlug(comboSlug, base.config)
   if (!parsed) return null
+  if (parsed.off) return { off: parsed.off }
   const withCopy = await fetchSiteConfig({ slug, page: 'combo', id: `${slugify(parsed.area)}/${parsed.service.slug}` })
   return { config: (withCopy || base).config, ...parsed }
 }
@@ -52,7 +54,7 @@ export async function generateMetadata({ params }) {
     })
   }
   const combo = await loadCombo(slug, comboSlug)
-  if (!combo) return {}
+  if (!combo || combo.off) return {}
   return buildComboMetadata(combo.config, combo.service, combo.area)
 }
 
@@ -70,6 +72,9 @@ export default async function ClientComboPage({ params, searchParams }) {
 
   const combo = await loadCombo(slug, comboSlug)
   if (!combo) notFound()
+  // Normally the redirect map sends these on before they get here; this
+  // covers the moment between switching a page off and the map updating.
+  if (combo.off) permanentRedirect(combo.off)
 
   const Renderer = rendererFor(await previewFamily(searchParams) || combo.config.template_slug, 'Combo')
   return <Renderer config={combo.config} siteSlug={slug} service={combo.service} area={combo.area} />

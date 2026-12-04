@@ -8,6 +8,7 @@ import {
   JsonLd,
   urlCombo,
 } from '../../../../lib/templates/shared/seo/index.js'
+import { comboAllowed } from '../../../../lib/templates/shared/seo/urls.js'
 import { SereneHeader, SereneCTA, SereneFooter, navLabels } from './SereneServices.js'
 import { StickyBooking } from '../../../../lib/templates/shared/components/medical.js'
 import SereneResponsive from '../../../../lib/templates/shared/components/SereneResponsive.js'
@@ -17,7 +18,7 @@ import { signsFrom, serviceCostRows } from './family/data.js'
 import { RelatedLinks } from '../../../../lib/templates/shared/related.js'
 import { RailLayout, Paras, QAList } from './SereneSide.js'
 
-export default function SereneServiceDetail({ config: c, siteSlug, service, conceptOnly = false }) {
+export default function SereneServiceDetail({ config: c, siteSlug, service, conceptOnly = false, local = null }) {
   const T = applyBrand(sereneTokens, brandFrom(c))
   // Mockups render the same pages under /mockup/<token>, so the base path
   // comes from the config when present rather than being hardcoded.
@@ -26,9 +27,22 @@ export default function SereneServiceDetail({ config: c, siteSlug, service, conc
   // On a concept only the first treatment has copy; the others show structure.
   const copy = pageCopy(c, 'service_detail', { concept: !conceptOnly })
   const img = (c.images || {})[`service_${service.slug}`]
-  const areas = c.service_areas || []
+  // Only towns that have their own page for this treatment get a tile; a
+  // town whose page was folded into this one would link back to itself.
+  const areas = (c.service_areas || []).filter(a => comboAllowed(c, service, a))
 
-  const faqs = faqList(copy('faq'))
+  // The home-town page's local copy, when that page was folded into this one
+  // (see _pages/offerings.js): its paragraph on the area, and the questions
+  // about where the practice is and who it serves.
+  const localText = local?.text || null
+  const LOCAL_Q = /\b(where|located|location|outside|nearby|near|serve|drive|parking|directions)\b/i
+  const ownFaqs = faqList(copy('faq'))
+  const seen = new Set(ownFaqs.map(f => f.question.trim().toLowerCase()))
+  const localFaqs = local ? faqList(local.copy?.faq).filter(f => {
+    const q = f.question.trim().toLowerCase()
+    return !seen.has(q) && LOCAL_Q.test(q)
+  }) : []
+  const faqs = [...ownFaqs, ...localFaqs]
   // The symptoms or concerns that bring someone to this treatment. Hidden when
   // the client has turned the section off in the questionnaire.
   const signs = resolveSections(c, 'serene').signs ? signsFrom(copy('signs')) : null
@@ -97,6 +111,7 @@ export default function SereneServiceDetail({ config: c, siteSlug, service, conc
     { label: 'Who it suits', body: textBody('Who it suits') },
     { label: 'Aftercare', body: textBody('Aftercare') },
     { label: 'What it costs', body: costBody },
+    { label: local ? `In ${local.area}` : 'Nearby', body: localText ? <Paras T={T} text={localText} /> : null },
     { label: 'Questions', body: faqs.length > 0 ? <QAList T={T} faqs={faqs} /> : null },
   ]
 
@@ -127,7 +142,7 @@ export default function SereneServiceDetail({ config: c, siteSlug, service, conc
               letterSpacing: '-0.02em',
               margin: 0,
             }}>
-              {service.name}
+              {local ? `${service.name} in ${local.area}` : service.name}
             </h1>
             {subhead && (
               <p style={{ fontSize: T.type.lg, lineHeight: 1.6, color: T.colors.textDim, margin: '24px 0 0', maxWidth: 480, fontWeight: 300 }}>
