@@ -214,5 +214,5 @@ export function SereneBlogPost({ config: c, siteSlug, post, prev, next }) {
       </>
     )
   }
-  return <BlogPostCore T={T} config={c} post={post} prev={prev} next={next} base={base} Chrome={Chrome} />
+  return <BlogPostCore T={T} config={c} post={post} prev={prev} next={next} base={base} Chrome={Chrome} variant="editorial" />
 }
