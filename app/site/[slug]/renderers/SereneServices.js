@@ -7,6 +7,7 @@ import { socialLinks, specialsInMenu } from './family/data.js'
 import { hasFaqPage } from '../../../../lib/templates/shared/claims.js'
 import { pickCols, fillRows, FillCSS } from '../../../../lib/templates/shared/fill.js'
 import { FooterLocations, LocationPhones, multiLocations } from '../../../../lib/templates/shared/components/Locations.js'
+import { imgAttrs, SIZES } from '../../../../lib/templates/shared/imagery/responsive.js'
 
 const titleCase = (s) => String(s || '').replace(/\b\w/g, ch => ch.toUpperCase())
 
@@ -479,7 +480,7 @@ export default function SereneServices({ config: c, siteSlug }) {
                 >
                   {img && (
                     <img
-                      src={img.url}
+                      {...imgAttrs(img.url, { sizes: SIZES.card })}
                       alt={img.alt || s.name}
                       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }}
                     />

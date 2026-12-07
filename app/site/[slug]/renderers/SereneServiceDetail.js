@@ -17,6 +17,7 @@ import { resolveSections } from '../../../../lib/templates/shared/sections.js'
 import { signsFrom, serviceCostRows } from './family/data.js'
 import { RelatedLinks } from '../../../../lib/templates/shared/related.js'
 import { RailLayout, Paras, QAList } from './SereneSide.js'
+import { imgAttrs, SIZES } from '../../../../lib/templates/shared/imagery/responsive.js'
 
 export default function SereneServiceDetail({ config: c, siteSlug, service, conceptOnly = false, local = null }) {
   const T = applyBrand(sereneTokens, brandFrom(c))
@@ -169,7 +170,7 @@ export default function SereneServiceDetail({ config: c, siteSlug, service, conc
 
           {img && (
             <div style={{ position: 'relative', overflow: 'hidden', minHeight: 'clamp(260px, 34vh, 480px)', maxWidth: 700, justifySelf: 'end', width: '100%' }}>
-              <img src={img.url} alt={img.alt || service.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img {...imgAttrs(img.url, { sizes: SIZES.half, lazy: false })} alt={img.alt || service.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
           )}
         </section>

@@ -5,6 +5,7 @@ import { SereneHeader, SereneCTA, SereneFooter, navLabels } from './SereneServic
 import { TrustBar, StickyBooking } from '../../../../lib/templates/shared/components/medical.js'
 import SereneResponsive from '../../../../lib/templates/shared/components/SereneResponsive.js'
 import { pickCols, fillRows, FillCSS } from '../../../../lib/templates/shared/fill.js'
+import { imgAttrs, SIZES } from '../../../../lib/templates/shared/imagery/responsive.js'
 
 export default function SereneAbout({ config: c, siteSlug }) {
   const T = applyBrand(sereneTokens, brandFrom(c))
@@ -124,7 +125,7 @@ export default function SereneAbout({ config: c, siteSlug }) {
 
                   {img && (
                     <div style={{ aspectRatio: '5/4', overflow: 'hidden' }}>
-                      <img src={img.url} alt={img.alt || c.business.display_name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                      <img {...imgAttrs(img.url, { sizes: SIZES.half })} alt={img.alt || c.business.display_name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                     </div>
                   )}
                 </div>

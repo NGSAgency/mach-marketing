@@ -12,6 +12,7 @@ import { SereneHeader, SereneCTA, SereneFooter, navLabels } from './SereneServic
 import SereneResponsive from '../../../../lib/templates/shared/components/SereneResponsive.js'
 import { pageCopy, faqList, asText } from '../../../../lib/templates/shared/pageCopy.js'
 import { pickCols, fillRows, FillCSS } from '../../../../lib/templates/shared/fill.js'
+import { imgAttrs, SIZES } from '../../../../lib/templates/shared/imagery/responsive.js'
 
 /**
  * Service + area page. This is the highest-intent page type we generate and the
@@ -50,7 +51,7 @@ export default function SereneCombo({ config: c, siteSlug, service, area }) {
         {hero && (
           <section style={{ position: 'relative', height: 'clamp(360px, 48vh, 520px)', overflow: 'hidden' }}>
             <img
-              src={hero.url}
+              {...imgAttrs(hero.url, { sizes: SIZES.full, lazy: false })}
               alt={hero.alt || `${service.name} in ${area}`}
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             />
@@ -196,7 +197,7 @@ export default function SereneCombo({ config: c, siteSlug, service, area }) {
                       }}
                     >
                       {img && (
-                        <img src={img.url} alt={img.alt || s.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5 }} />
+                        <img {...imgAttrs(img.url, { sizes: SIZES.card })} alt={img.alt || s.name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5 }} />
                       )}
                       <div style={{ position: 'absolute', inset: 0, background: img ? `linear-gradient(180deg, ${T.colors.overlayFaint} 0%, ${T.colors.overlayStrong} 100%)` : 'none' }} />
                       <div data-on-image={img ? '' : undefined} style={{ '--on-image': T.colors.textOnImage, '--on-image-dim': T.colors.textOnImageDim, color: img ? T.colors.textOnImage : T.colors.text, position: 'relative', height: '100%', display: 'flex', alignItems: 'flex-end', padding: 24, minHeight: 220 }}>

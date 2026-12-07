@@ -6,6 +6,7 @@ import { StickyBooking } from '../../../../lib/templates/shared/components/medic
 import SereneResponsive from '../../../../lib/templates/shared/components/SereneResponsive.js'
 import { BlogPostCore } from '../../../../lib/templates/shared/blog/BlogCore.js'
 import { fillRows, FillCSS } from '../../../../lib/templates/shared/fill.js'
+import { imgAttrs, SIZES } from '../../../../lib/templates/shared/imagery/responsive.js'
 
 export default function SereneBlogIndex({ config: c, siteSlug, posts = [] }) {
   const T = applyBrand(sereneTokens, brandFrom(c))
@@ -105,7 +106,7 @@ export default function SereneBlogIndex({ config: c, siteSlug, posts = [] }) {
                 >
                   {featured.image && (
                     <img
-                      src={featured.image.url}
+                      {...imgAttrs(featured.image.url, { sizes: SIZES.full, lazy: false })}
                       alt={featured.image.alt || featured.title}
                       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }}
                     />
@@ -157,7 +158,7 @@ export default function SereneBlogIndex({ config: c, siteSlug, posts = [] }) {
                     >
                       {post.image && (
                         <img
-                          src={post.image.url}
+                          {...imgAttrs(post.image.url, { sizes: SIZES.card })}
                           alt={post.image.alt || post.title}
                           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5 }}
                         />

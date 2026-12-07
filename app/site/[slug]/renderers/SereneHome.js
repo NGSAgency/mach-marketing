@@ -10,6 +10,7 @@ import { SereneGallery } from './Galleries.js'
 import { galleryItems } from './family/data.js'
 import { resolveSections } from '../../../../lib/templates/shared/sections.js'
 import { pickCols, fillRows, FillCSS, AlignCSS } from '../../../../lib/templates/shared/fill.js'
+import { imgAttrs, SIZES } from '../../../../lib/templates/shared/imagery/responsive.js'
 
 // What the business is, in the words people search with, for the H1.
 const BUSINESS_NOUN = { medspa: 'Med spa', med_spa: 'Med spa', aesthetics: 'Med spa', wellness: 'Med spa', auto_detailing: 'Auto detailing' }
@@ -253,7 +254,7 @@ export default function SereneHome({ config: c, siteSlug }) {
                     >
                       {img && (
                         <img
-                          src={img.url}
+                          {...imgAttrs(img.url, { sizes: SIZES.card })}
                           alt={img.alt || s.name}
                           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.55 }}
                         />
@@ -368,7 +369,7 @@ export default function SereneHome({ config: c, siteSlug }) {
                   <div>
                     {secondary && (
                       <div style={{ aspectRatio: '4/5', overflow: 'hidden' }}>
-                        <img src={secondary.url} alt={secondary.alt || ''} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        <img {...imgAttrs(secondary.url, { sizes: SIZES.half })} alt={secondary.alt || ''} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                       </div>
                     )}
                   </div>

@@ -4,6 +4,7 @@ import { buildBreadcrumbSchema, buildPersonSchema, JsonLd } from '../../../../li
 import { SereneHeader, SereneCTA, SereneFooter, navLabels } from './SereneServices.js'
 import { StickyBooking } from '../../../../lib/templates/shared/components/medical.js'
 import SereneResponsive from '../../../../lib/templates/shared/components/SereneResponsive.js'
+import { imgAttrs, SIZES } from '../../../../lib/templates/shared/imagery/responsive.js'
 
 /**
  * Provider profiles.
@@ -73,7 +74,7 @@ export default function SereneTeam({ config: c, siteSlug }) {
                 >
                   {p.photo_url && (
                     <div style={{ aspectRatio: '3/4', overflow: 'hidden' }}>
-                      <img src={p.photo_url} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                      <img {...imgAttrs(p.photo_url, { sizes: SIZES.card })} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                     </div>
                   )}
 
