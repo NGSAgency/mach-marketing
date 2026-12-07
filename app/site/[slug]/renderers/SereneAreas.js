@@ -26,6 +26,29 @@ export default function SereneAreas({ config: c, siteSlug }) {
 
   const crumbs = [{ name: 'Home', url: '/' }, { name: labels.place, url: urlServiceAreas(c) }]
 
+  // A few lines on where the practice is and what it covers, built only from
+  // what the client gave us: the address, the nearby landmark, the towns and
+  // the neighbourhoods they listed. The page was the town tiles and nothing
+  // else, which gives Google next to nothing to rank it for.
+  const homeFacts = (() => {
+    const key = Object.keys(c.area_facts || {}).find(k => k.toLowerCase() === String(areas[0] || '').toLowerCase())
+    return key ? c.area_facts[key] : {}
+  })()
+  const landmark = (homeFacts.landmarks || [])[0]
+  const towns = areas.map(a => String(a).trim()).filter(Boolean)
+  const lower = new Set(towns.map(t => t.toLowerCase()))
+  const extra = (homeFacts.neighborhoods || [])
+    .map(n => String(n).trim())
+    .filter(n => n && !lower.has(n.toLowerCase()) && !/\barea$/i.test(n))
+  const list = (xs) => xs.length < 2 ? (xs[0] || '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`
+  const name = c.business?.display_name
+  const where = c.business?.address_line
+  const intro = c.concept === true || !name || !towns.length ? null : [
+    `${name}${where ? ` is at ${where}${landmark ? `, ${landmark.replace(/^Near\b/, 'near')}` : ''}, and` : ''} serves ${list(towns)}.`,
+    extra.length ? `That includes ${list(extra)}.` : null,
+    `Choose your town to see the ${offeringNoun.plural || 'services'} available there and how to book.`,
+  ].filter(Boolean).join(' ')
+
   return (
     <>
       <SereneResponsive border={T.colors.border} />
@@ -51,6 +74,11 @@ export default function SereneAreas({ config: c, siteSlug }) {
             }}>
               Areas we serve
             </h1>
+            {intro && (
+              <p style={{ fontSize: T.type.lg, lineHeight: 1.6, color: T.colors.textDim, margin: '24px 0 0', maxWidth: 680, fontWeight: 300 }}>
+                {intro}
+              </p>
+            )}
           </div>
         </section>
 

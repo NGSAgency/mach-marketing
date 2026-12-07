@@ -172,6 +172,34 @@ export function LevelSpecials({ config: c, siteSlug }) {
   )
 }
 
+// Every treatment's starting price, from the prices the client gave us, when
+// they chose to show starting prices. People search "how much is ..." and the
+// specials page was a handful of offers; this answers it and links each
+// treatment's page. No price is shown that the client didn't give.
+function StartingPrices({ T, c, base }) {
+  if (c.pricing?.approach !== 'show_starting_at') return null
+  const rows = (c.services || []).filter(s => s?.cost && String(s.cost).trim())
+  if (rows.length < 2) return null
+  const seg = c.profile?.nouns?.offering_url || 'services'
+  return (
+    <section style={{ marginTop: 'clamp(56px, 8vw, 96px)', maxWidth: 760 }}>
+      <div style={{ fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: T.colors.accent, marginBottom: 12 }}>Starting prices</div>
+      <h2 style={{ fontFamily: T.fonts.display, fontWeight: 400, fontSize: 'clamp(26px, 3.2vw, 36px)', lineHeight: 1.15, margin: '0 0 8px' }}>What our treatments start at</h2>
+      <p style={{ margin: '0 0 24px', color: T.colors.textDim, lineHeight: 1.7 }}>Your price depends on the area treated and your plan, which a consultation sets.</p>
+      <dl style={{ margin: 0 }}>
+        {rows.map((s, i) => (
+          <div key={s.slug} style={{ display: 'flex', justifyContent: 'space-between', gap: 24, alignItems: 'baseline', padding: '16px 0', borderTop: `1px solid ${i === 0 ? T.colors.border : T.colors.borderLight}` }}>
+            <dt style={{ margin: 0 }}>
+              <a href={`${base}/${seg}/${s.slug}`} style={{ color: T.colors.text, textDecoration: 'none', fontFamily: T.fonts.display, fontSize: 21 }}>{s.name}</a>
+            </dt>
+            <dd style={{ margin: 0, color: T.colors.accent, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{String(s.cost).trim()}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
 export function SereneSpecials({ config: c, siteSlug }) {
   const T = applyBrand(sereneTokens, brandFrom(c))
   const base = c.base_path || `/site/${siteSlug}`
@@ -193,6 +221,7 @@ export function SereneSpecials({ config: c, siteSlug }) {
             {m.intro && <p style={{ margin: 0, fontSize: 18, lineHeight: 1.65, color: T.colors.textDim, maxWidth: '62ch', whiteSpace: 'pre-line' }}>{m.intro}</p>}
           </div>
           <Offers m={m} C={C} F={F} radius={(T.radius && (T.radius.md || T.radius.sm)) || '4px'} />
+          <StartingPrices T={T} c={c} base={base} />
         </main>
         <SereneFooter T={T} c={c} base={base} />
       </div>
