@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
   const { token } = await params
   const c = await getCase(token, false)
   return {
-    title: c ? `Case study: ${c.label} | MACH Digital Solutions` : 'Case study | MACH Digital Solutions',
+    title: { absolute: c ? `Case study: ${c.label} | MACH Digital Solutions` : 'Case study | MACH Digital Solutions' },
     robots: { index: false, follow: false },
   }
 }
