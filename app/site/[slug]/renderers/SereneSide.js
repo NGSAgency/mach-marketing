@@ -11,17 +11,29 @@ const STICK_TOP = 144
 
 export const sideId = (label) => String(label || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 
+// What booking costs up front, in the client's words (a consultation fee, a
+// card fee), shown under each booking button. Command Center
+// business.booking_note.
+export function BookingNote({ T, c, style }) {
+  const note = String(c.business?.booking_note || '').trim()
+  if (!note) return null
+  return <p style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.5, color: T.colors.textMuted, maxWidth: 420, ...style }}>{note}</p>
+}
+
 export function BookButton({ T, c, label }) {
   const href = c.business?.booking_url || (c.business?.phone ? `tel:${c.business.phone}` : null)
   if (!href) return null
   const text = String(label || c.profile?.nouns?.conversion || 'book a consultation')
   return (
-    <a href={href} style={{
-      justifySelf: 'start', display: 'inline-block', background: T.colors.accent, color: T.colors.onAccent,
-      padding: '13px 28px', borderRadius: T.radius.full, textDecoration: 'none', fontSize: T.type.sm, letterSpacing: '0.04em',
-    }}>
-      {text.replace(/^\w/, ch => ch.toUpperCase())}
-    </a>
+    <>
+      <a href={href} style={{
+        justifySelf: 'start', display: 'inline-block', background: T.colors.accent, color: T.colors.onAccent,
+        padding: '13px 28px', borderRadius: T.radius.full, textDecoration: 'none', fontSize: T.type.sm, letterSpacing: '0.04em',
+      }}>
+        {text.replace(/^\w/, ch => ch.toUpperCase())}
+      </a>
+      <BookingNote T={T} c={c} style={{ margin: 0 }} />
+    </>
   )
 }
 

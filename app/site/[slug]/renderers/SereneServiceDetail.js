@@ -16,7 +16,7 @@ import { pageCopy, faqList, asText } from '../../../../lib/templates/shared/page
 import { resolveSections } from '../../../../lib/templates/shared/sections.js'
 import { signsFrom, serviceCostRows } from './family/data.js'
 import { RelatedLinks } from '../../../../lib/templates/shared/related.js'
-import { RailLayout, Paras, QAList } from './SereneSide.js'
+import { RailLayout, Paras, QAList, BookingNote } from './SereneSide.js'
 import { imgAttrs, SIZES } from '../../../../lib/templates/shared/imagery/responsive.js'
 
 export default function SereneServiceDetail({ config: c, siteSlug, service, conceptOnly = false, local = null }) {
@@ -166,6 +166,7 @@ export default function SereneServiceDetail({ config: c, siteSlug, service, conc
                 {labels.conversion.replace(/^\w/, ch => ch.toUpperCase())}
               </a>
             )}
+            <BookingNote T={T} c={c} style={{ marginTop: 12 }} />
           </div>
 
           {img && (

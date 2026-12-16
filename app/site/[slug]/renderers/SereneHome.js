@@ -11,6 +11,7 @@ import { galleryItems } from './family/data.js'
 import { resolveSections } from '../../../../lib/templates/shared/sections.js'
 import { pickCols, fillRows, FillCSS, AlignCSS } from '../../../../lib/templates/shared/fill.js'
 import { imgAttrs, SIZES } from '../../../../lib/templates/shared/imagery/responsive.js'
+import { BookingNote } from './SereneSide.js'
 
 // What the business is, in the words people search with, for the H1.
 const BUSINESS_NOUN = { medspa: 'Med spa', med_spa: 'Med spa', aesthetics: 'Med spa', wellness: 'Med spa', auto_detailing: 'Auto detailing' }
@@ -168,6 +169,7 @@ export default function SereneHome({ config: c, siteSlug }) {
                 {secondaryCta.label}
               </a>
             </div>
+            <BookingNote T={T} c={c} />
 
             {heroConcerns.length > 0 && (
               <div style={{ marginTop: 28 }}>

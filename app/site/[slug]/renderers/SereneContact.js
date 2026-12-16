@@ -5,6 +5,7 @@ import { SereneHeader, SereneFooter, navLabels } from './SereneServices.js'
 import { StickyBooking } from '../../../../lib/templates/shared/components/medical.js'
 import SereneResponsive from '../../../../lib/templates/shared/components/SereneResponsive.js'
 import ContactForm from '../../../../lib/templates/shared/components/ContactForm.js'
+import { BookingNote } from './SereneSide.js'
 
 const titleCase = (s) => String(s || '').replace(/\b\w/g, ch => ch.toUpperCase())
 
@@ -122,6 +123,7 @@ export default function SereneContact({ config: c, siteSlug }) {
                   {labels.conversion.replace(/^\w/, ch => ch.toUpperCase())}
                 </a>
               )}
+              {b.booking_url && <BookingNote T={T} c={c} style={{ marginTop: 12 }} />}
             </div>
 
             <div>
