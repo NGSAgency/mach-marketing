@@ -232,7 +232,7 @@ function SereneHeader({ T, c, logo, base }) {
   )
 }
 
-function SereneCTA({ T, c, headline }) {
+function SereneCTA({ T, c, headline, bookUrl }) {
   const labels = navLabels(c)
   return (
     <section style={{ background: T.colors.bgAlt, padding: 'clamp(64px, 10vw, 120px) 32px', textAlign: 'center' }}>
@@ -242,7 +242,7 @@ function SereneCTA({ T, c, headline }) {
         </h2>
         {c.business.phone_display && (
           <a
-            href={c.business.booking_url || `tel:${c.business.phone}`}
+            href={bookUrl || c.business.booking_url || `tel:${c.business.phone}`}
             style={{
               display: 'inline-block',
               background: T.colors.accent,
@@ -260,10 +260,15 @@ function SereneCTA({ T, c, headline }) {
         )}
         {/* With online booking as the button, the phone stays one tap away:
             most med spa bookings still happen by phone. */}
-        {c.business.booking_url && c.business.phone_display && (
+        {(bookUrl || c.business.booking_url) && c.business.phone_display && (
           <div style={{ marginTop: 18, fontSize: 15, color: T.colors.textDim }}>
             or call <a href={`tel:${c.business.phone}`} style={{ color: T.colors.text }}>{c.business.phone_display}</a>
           </div>
+        )}
+        {/* What booking costs up front (business.booking_note), as under every
+            other booking button (BookingNote in SereneSide.js) */}
+        {c.business.booking_note && (
+          <p style={{ margin: '14px auto 0', fontSize: 13, lineHeight: 1.5, color: T.colors.textMuted, maxWidth: 420 }}>{c.business.booking_note}</p>
         )}
       </div>
     </section>

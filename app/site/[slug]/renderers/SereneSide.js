@@ -20,8 +20,8 @@ export function BookingNote({ T, c, style }) {
   return <p style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.5, color: T.colors.textMuted, maxWidth: 420, ...style }}>{note}</p>
 }
 
-export function BookButton({ T, c, label }) {
-  const href = c.business?.booking_url || (c.business?.phone ? `tel:${c.business.phone}` : null)
+export function BookButton({ T, c, label, bookUrl }) {
+  const href = bookUrl || c.business?.booking_url || (c.business?.phone ? `tel:${c.business.phone}` : null)
   if (!href) return null
   const text = String(label || c.profile?.nouns?.conversion || 'book a consultation')
   return (
@@ -52,7 +52,7 @@ const servingFor = (c, area) => {
   return list.slice(0, 6).join(', ') + (list.length > 6 ? ' and more' : '')
 }
 
-export function SideFacts({ T, c, area, labels, towns = true }) {
+export function SideFacts({ T, c, area, labels, towns = true, bookUrl }) {
   const b = c.business || {}
   const rows = [
     b.address_line && { k: 'Address', v: addressLines(b.address_line).map((l, i) => <span key={i} style={{ display: 'block' }}>{l}</span>) },
@@ -72,7 +72,7 @@ export function SideFacts({ T, c, area, labels, towns = true }) {
           ))}
         </dl>
       )}
-      <BookButton T={T} c={c} label={labels?.conversion} />
+      <BookButton T={T} c={c} label={labels?.conversion} bookUrl={bookUrl} />
     </>
   )
 }
@@ -87,7 +87,7 @@ export function SideFacts({ T, c, area, labels, towns = true }) {
 // marked, then the practice's details and the booking button. Each
 // section's heading sits at the top of its text. On a phone the rail is
 // hidden and the sections read straight through.
-export function RailLayout({ T, c, labels, area, sections }) {
+export function RailLayout({ T, c, labels, area, sections, bookUrl }) {
   const shown = sections.filter(s => s && s.body)
   if (!shown.length) return null
   const items = shown.map(s => ({ id: sideId(s.label), label: s.label }))
@@ -99,7 +99,7 @@ export function RailLayout({ T, c, labels, area, sections }) {
           <div style={{ display: 'grid', gap: 22, paddingTop: 24, borderTop: `1px solid ${T.colors.borderLight}` }}>
             {/* Towns are left to the sections and footer, which keeps the rail
                 short enough to stay with the last section to its end */}
-            <SideFacts T={T} c={c} area={area} labels={labels} towns={false} />
+            <SideFacts T={T} c={c} area={area} labels={labels} towns={false} bookUrl={bookUrl} />
           </div>
         </aside>
         <div>

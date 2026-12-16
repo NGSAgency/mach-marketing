@@ -151,7 +151,7 @@ export default function SereneServiceDetail({ config: c, siteSlug, service, conc
               </p>
             )}
             {c.business.phone_display && (
-              <a href={c.business.booking_url || `tel:${c.business.phone}`} style={{
+              <a href={service.booking_url || c.business.booking_url || `tel:${c.business.phone}`} style={{
                 display: 'inline-block',
                 marginTop: 40,
                 alignSelf: 'flex-start',
@@ -198,7 +198,7 @@ export default function SereneServiceDetail({ config: c, siteSlug, service, conc
         )}
 
         <div style={{ paddingTop: conceptOnly ? 'clamp(8px, 2vw, 24px)' : 'clamp(16px, 3vw, 32px)' }}>
-          <RailLayout T={T} c={c} labels={labels} sections={railSections} />
+          <RailLayout T={T} c={c} labels={labels} sections={railSections} bookUrl={service.booking_url} />
         </div>
 
         {/* Links to every area page for this treatment. These are the combo
@@ -246,7 +246,7 @@ export default function SereneServiceDetail({ config: c, siteSlug, service, conc
         )}
 
         <RelatedLinks c={c} base={base} kind="service" slug={service.slug} C={{ text: T.colors.text, textDim: T.colors.textDim, accent: T.colors.accent, border: T.colors.border }} F={{ display: T.fonts.display }} wrap={{ maxWidth: 1400, margin: '0 auto', paddingInline: 'clamp(24px, 5vw, 96px)', boxSizing: 'border-box' }} />
-        <SereneCTA T={T} c={c} headline={service.name} />
+        <SereneCTA T={T} c={c} headline={service.name} bookUrl={service.booking_url} />
         </main>
         <SereneFooter T={T} c={c} base={base} />
         <StickyBooking T={T} c={c} />

@@ -213,7 +213,7 @@ export default function SereneCombo({ config: c, siteSlug, service, area }) {
           </section>
         )}
 
-        <SereneCTA T={T} c={c} headline={`${service.name} in ${area}`} />
+        <SereneCTA T={T} c={c} headline={`${service.name} in ${area}`} bookUrl={service.booking_url} />
         </main>
         <SereneFooter T={T} c={c} base={base} />
       </div>
